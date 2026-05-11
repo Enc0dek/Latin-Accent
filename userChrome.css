@@ -800,3 +800,79 @@ toolbarbutton:not(.bookmark-item):active,
 .toolbarbutton-1:not(.bookmark-item):active {
   animation: buttonPress 0.15s ease-out !important;
 }
+
+/* =========================================================
+   🔥 REAL TRANSPARENCY FIX
+   ========================================================= */
+
+/* Main window transparency */
+#main-window,
+#navigator-toolbox,
+#nav-bar,
+#TabsToolbar,
+#PersonalToolbar,
+#sidebar-box,
+#sidebar,
+browser,
+browser[type="content-primary"],
+#appcontent,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+#browser,
+#browserContainer,
+.browserContainer,
+.browserStack {
+  background: transparent !important;
+  background-color: transparent !important;
+  appearance: none !important;
+  -moz-appearance: none !important;
+}
+
+/* Remove Firefox internal opaque layers */
+:root {
+  --lwt-accent-color: transparent !important;
+  --lwt-accent-color-inactive: transparent !important;
+  --toolbar-bgcolor: transparent !important;
+  --toolbar-non-lwt-bgcolor: transparent !important;
+  --tabpanel-background-color: transparent !important;
+  --browser-bg-for-header-image: transparent !important;
+}
+
+/* URL bar transparency */
+#urlbar-background,
+.urlbar-background,
+#searchbar,
+#searchbar .searchbar-textbox {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Popup transparency */
+panel,
+menupopup,
+panelview,
+.popup-internal-box,
+.dialogBox {
+  background: color-mix(in srgb, black 15%, transparent) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+
+/* Remove white flashes */
+#tabbrowser-tabpanels {
+  background-color: transparent !important;
+}
+
+/* Force compositor transparency */
+html,
+body {
+  background: transparent !important;
+}
+
+/* Linux Wayland fix */
+@media (-moz-platform: linux) {
+  #main-window {
+    background-color: rgba(0,0,0,0.001) !important;
+  }
+}
